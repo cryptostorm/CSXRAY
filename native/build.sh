@@ -1,15 +1,34 @@
-#!/usr/bin/env bash
+#!/bin/bash -x
 set -euo pipefail
-: "${XRAY_CORE_DIR:?Set XRAY_CORE_DIR to your Xray-core checkout}"
-cd "$XRAY_CORE_DIR"
+cd "$(dirname "$(readlink -f "$0")")"
+
+# Android NDK toolchain
+: "${ANDROID_NDK_HOME:?Please set ANDROID_NDK_HOME}"
+
+TOOLCHAIN="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64"
+export PATH="$TOOLCHAIN/bin:$PATH"
+
+# Display build environment
+go version
+git describe --tags --always --dirty
 
 # ──────────────────────────────────────────────────────────────────
 # 1 – build the arch-dependent libxray.so
 # ──────────────────────────────────────────────────────────────────
 build_core() {
     local GOARCH=$1 CC=$2 OUT=$3
-    GOOS=android GOARCH=$GOARCH CC=$CC CGO_ENABLED=1 \
-        go build -tags "android" -buildmode=c-shared -o "$OUT/libxray.so" xray_wrapper.go
+
+    mkdir -p "$OUT"
+
+    GOOS=android GOARCH="$GOARCH" CC="$CC" CGO_ENABLED=1 \
+        go build \
+        -tags android \
+        -trimpath \
+        -buildvcs=false \
+        -buildmode=c-shared \
+        -ldflags="-s -w -buildid= -checklinkname=0" \
+        -o "$OUT/libxray.so" \
+        xray_wrapper.go
 }
 
 build_core amd64 x86_64-linux-android21-clang  x86_64
@@ -21,16 +40,19 @@ build_core arm64 aarch64-linux-android21-clang arm64-v8a
 # ──────────────────────────────────────────────────────────────────
 build_jni() {
     local CC=$1 ABI=$2
-    $CC -shared -fPIC \
-        -I"$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include" \
-        -L"./$ABI" -lxray -llog -landroid \
-        -o "$ABI/libxray_jni.so" xray_jni.c
+
+    "$CC" -shared -fPIC \
+        -I"$TOOLCHAIN/sysroot/usr/include" \
+        -o "$ABI/libxray_jni.so" \
+        xray_jni.c \
+        -L"./$ABI" -lxray -llog -landroid
 }
 
-build_jni aarch64-linux-android21-clang  arm64-v8a
-build_jni x86_64-linux-android21-clang   x86_64
+build_jni aarch64-linux-android21-clang arm64-v8a
+build_jni x86_64-linux-android21-clang  x86_64
 
 # ──────────────────────────────────────────────────────────────────
-# 3 – show built files
+# 3 – sanity check and cleanup
 # ──────────────────────────────────────────────────────────────────
-ls -l arm64-v8a/* x86_64/*
+file */libxray*.so
+rm -f */libxray.h

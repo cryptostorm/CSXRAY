@@ -543,11 +543,30 @@ fun ConfigGeneratorUI(
         listOf(
             LangOption("en", "English", "flags/us.png"),
             LangOption("ru", "Русский", "flags/ru.png"),
-            LangOption("zh", "中文",     "flags/cn.png"),
-            LangOption("ja", "日本語",   "flags/jp.png"),
+            LangOption("zh", "中文", "flags/cn.png"),
+            LangOption("ja", "日本語", "flags/jp.png"),
             LangOption("sv", "Svenska", "flags/se.png"),
-            LangOption("fa", "فارسی",   "flags/ir.png"),
-            LangOption("ar", "العربية", "flags/sa.png")
+            LangOption("fa", "فارسی", "flags/ir.png"),
+            LangOption("ar", "العربية", "flags/sa.png"),
+            LangOption("it", "Italiano", "flags/it.png"),
+            LangOption("de", "Deutsch", "flags/de.png"),
+            LangOption("fr", "Français", "flags/fr.png"),
+            LangOption("nl", "Nederlands", "flags/nl.png"),
+            LangOption("fi", "Suomi", "flags/fi.png"),
+            LangOption("es", "Español", "flags/es.png"),
+            LangOption("pl", "Polski", "flags/pl.png"),
+            LangOption("hi", "हिन्दी", "flags/in.png"),
+            LangOption("nb", "Norsk (bokmål)", "flags/no.png"),
+            LangOption("cs", "Čeština", "flags/cz.png"),
+            LangOption("tr", "Türkçe", "flags/tr.png"),
+            LangOption("da", "Dansk", "flags/dk.png"),
+            LangOption("sr-Latn", "Srpski (latinica)", "flags/rs.png"),
+            LangOption("el", "Ελληνικά", "flags/gr.png"),
+            LangOption("uk", "Українська", "flags/ua.png"),
+            LangOption("pt-BR", "Português (Brasil)", "flags/br.png"),
+            LangOption("he", "עברית", "flags/il.png"),
+            LangOption("bg", "Български", "flags/bg.png"),
+            LangOption("hu", "Magyar", "flags/hu.png")
         )
     }
 
@@ -567,7 +586,6 @@ fun ConfigGeneratorUI(
     fun defaultServers(): List<ServerInfo> = listOf(
         ServerInfo("Austria", "94.198.41.237", "2001:ac8:29:a1::f", "flags/at.png", "austria"),
         ServerInfo("Belgium", "37.120.236.13", "2001:ac8:27:103::f", "flags/be.png", "belgium"),
-        ServerInfo("Brazil", "177.54.145.132", "2804:391c:0:7::70", "flags/br.png", "brazil"),
         ServerInfo("Canada - Montreal", "176.113.74.20", "2a0d:5600:19:5::f", "flags/ca.png", "montreal"),
         ServerInfo("Canada - Vancouver", "196.240.79.164", "2a02:5740:24:45::f", "flags/ca.png", "vancouver"),
         ServerInfo("Czech Republic", "217.138.220.245", "2001:ac8:33:77::f", "flags/cz.png", "czech"),
@@ -579,13 +597,11 @@ fun ConfigGeneratorUI(
         ServerInfo("Germany - Dusseldorf", "89.163.221.235", "2001:4ba0:ffed:76::f", "flags/de.png", "dusseldorf"),
         ServerInfo("Germany - Frankfurt", "146.70.82.4", "2a0d:5600:1d:9::f", "flags/de.png", "frankfurt"),
         ServerInfo("Hungary", "86.106.74.221", "2001:ac8:26:61::f", "flags/hu.png", "hungary"),
-        ServerInfo("India", "165.231.253.164", "2001:470:1f29:204::f", "flags/in.png", "india"),
         ServerInfo("Italy - Milan", "217.138.219.220", "2001:ac8:24:a1::f", "flags/it.png", "milan"),
         ServerInfo("Moldova", "176.123.4.232", "2001:678:6d4:5023::f", "flags/md.png", "moldova"),
         ServerInfo("Netherlands", "185.107.80.86", "2a00:1768:6001:8::f", "flags/nl.png", "netherlands"),
         ServerInfo("Norway", "91.219.215.229", "2001:ac8:38:94::f", "flags/no.png", "norway"),
         ServerInfo("Poland", "37.120.211.93", "2a0d:5600:13:71::f", "flags/pl.png", "poland"),
-        ServerInfo("Portugal", "91.205.230.226", "2a06:3040::ec4", "flags/pt.png", "portugal"),
         ServerInfo("Romania", "146.70.66.228", "2a04:9dc0:0:162::f", "flags/ro.png", "romania"),
         ServerInfo("Serbia", "37.120.193.221", "2001:ac8:7d:47::f", "flags/rs.png", "serbia"),
         ServerInfo("Singapore", "37.120.151.12", "2a0d:5600:1f:7::f", "flags/sg.png", "singapore"),
@@ -2140,10 +2156,12 @@ private fun buildDefaultConfigJson(
       "tag": "wireguard-in6"
     }$apiInboundAndRule],
   "outbounds": [{
-      "protocol": "vless", "settings": { "vnext": [{
+      "protocol": "vless", "settings": {
         "address": "$selectedAddress", "port": $portStr,
-        "users": [{ "id": "b38321c5-ccdd-432c-9f68-6e931f7df16f", "encryption": "none", "flow": "xtls-rprx-vision-udp443" }]
-      }]},
+        "id": "b38321c5-ccdd-432c-9f68-6e931f7df16f",
+        "encryption": "none",
+        "flow": "xtls-rprx-vision-udp443"
+      },
       "streamSettings": { "network": "tcp", "security": "reality",
         "realitySettings": { "serverName": "cloudflare.com", "fingerprint": "chrome",
           "shortId": "8a12df734e", "spiderX": "/", "publicKey": "jVcTjg6A1chgD2MFD7wjLwMO6UIDCowW1QfbusF5khE" } },
